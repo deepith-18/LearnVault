@@ -1,113 +1,111 @@
-# LearnVault – Personal Technical Learning & Knowledge Management Hub
+# LearnVault
 
-A production-quality personal learning management system built with pure **React + TypeScript**, **Vite**, **Tailwind CSS**, and **Google Firebase Firestore** with zero Node.js server overhead.
-
-LearnVault helps software engineers capture, organize, schedule, and master technical knowledge discovered on YouTube, Instagram, LinkedIn, GitHub, blogs, and documentation.
+A personal technical learning and knowledge management workspace built with React, TypeScript, Tailwind CSS, and Firebase Firestore. LearnVault keeps articles, videos, repositories, study plans, notes, and spaced-repetition reviews in one place, with offline-first local caching and real-time cloud sync across devices.
 
 ---
 
-## ⚡ Architecture Highlights: Pure React + TypeScript + Firestore
+## Core Capabilities
 
-- **Zero Node.js Server in Production**: Runs entirely as a high-performance Single Page Application (SPA) compiled by Vite.
-- **Direct Firebase Firestore**: Connected directly via the official `@firebase/firestore` modular TypeScript SDK with offline caching and real-time document synchronization.
-- **Client-Side Metadata Extraction**: No server-side scraping proxies needed. Directly resolves YouTube oEmbed, GitHub public API, and domain metadata right in the browser.
-- **Static Deployment Ready**: Can be deployed to Firebase Hosting, Vercel, Netlify, Cloudflare Pages, or GitHub Pages as static HTML/JS/CSS assets.
-
----
-
-## 🌟 Key Features
-
-### 1. Fast Content Capture & Client-Side Metadata Extraction
-- **Quick Save Modal & Fast Save Mode**: Save any URL in seconds with keyboard shortcuts or 1 click.
-- **Client Metadata Extractor (`src/lib/metadata.ts`)**: Automatically extracts oEmbed video metadata, GitHub repo descriptions, and thumbnails directly in the browser.
-- **Duplicate Detection**: Real-time URL checks warn you if a link already exists and lets you jump to it immediately.
-
-### 2. Centralized Learning Library
-- **Grid & List Views**: Rich cards showing thumbnails, platform badges, category pills, tags, priority, and completion status.
-- **Filtering & Search**: Instant multi-attribute search across titles, descriptions, notes, categories, tags, and URLs.
-- **Status Lifecycle**: `To Watch` ➔ `In Progress` ➔ `Completed` ➔ `On Hold` ➔ `Archived`.
-
-### 3. Curated Collections & Default Technical Categories
-- 20 default technical categories (AI, Machine Learning, Python, Web Dev, System Design, DevOps, DSA, Cybersecurity, etc.).
-- Custom collections for specific goals (e.g., *Learn AI Agents*, *React 19 Deep Dive*, *Interview Prep*).
-
-### 4. Learning Planner & Smart Reminders
-- **Daily Target Tracking**: Configurable daily study goal (e.g. 45 min) with live progress bar.
-- **Calendar Scheduling**: Schedule resources for specific dates and times.
-- **Smart Reminders**: In-app notifications and Web Notification API integration for scheduled sessions and overdue items.
-
-### 5. Learning Session Timer & Manual Duration Tracking
-- **Live Timer**: Start, pause, resume, and finish study sessions with real-time seconds counter in header and sidebar.
-- **Reflections**: Record actual duration and personal breakthroughs.
-- **Manual Logging**: Log study sessions retroactively if you forgot to start the live timer.
-
-### 6. Personal Notes & 6-Step Structured Learning Reflection
-- Markdown knowledge base with code blocks, checklists, and tags.
-- Dedicated 6-step reflection for completed resources:
-  1. What did I learn?
-  2. Important concepts
-  3. Useful code or examples
-  4. Where can I apply this?
-  5. What should I learn next?
-  6. My personal understanding
-
-### 7. Review & Spaced Revision
-- Structured intervals: **1 day**, **3 days**, **7 days**, **30 days**.
-- Mastery grading: *Needs Practice*, *Progressing*, *Understood*, *Mastered*.
-
-### 8. Progress & Analytics Dashboard
-- Total saved, completed, pending, and actual learning hours.
-- 7-day visual focus time bar chart.
-- Platform distribution and top technical category breakdowns.
-- Consecutive learning streak counter.
-
-### 9. Cross-Device Capture & Integrations
-- **Progressive Web App (PWA)**: Manifest and standalone orientation support.
-- **Web Share Target (`/capture`)**: Native mobile sharing integration.
-- **1-Click Browser Bookmarklet**: Save any webpage directly to LearnVault.
-- **Full Data Backup & Restore**: JSON backup export/import and CSV spreadsheet download.
+- **Quick Capture & Metadata Extraction**: Save links from YouTube, GitHub, blogs, and documentation with duplicate URL detection and browser-side metadata lookup (`src/lib/metadata.ts`).
+- **Library & Collections**: Filter resources by status (`to_watch`, `in_progress`, `completed`, `on_hold`, `archived`), priority, category, or tags, and group them into goal-based collections.
+- **Planner & Focus Timer**: Schedule daily study tasks, track daily minute targets, and log focus sessions with a live Pomodoro/stopwatch timer and built-in Web Audio ambient soundscapes.
+- **Markdown Notes & Reflections**: Write notes with live Markdown preview, tag filtering, linked resources, and a 6-step structured reflection template.
+- **Spaced Revision & Active Recall**: Review topics on 1, 3, 7, and 30-day intervals using an interactive flashcard recall deck connected to your notes.
+- **Knowledge Graph & Command Palette**: Visualize links between categories, collections, resources, and notes at `/graph`, and navigate or trigger actions from anywhere with `Cmd+K` / `Ctrl+K`.
+- **Responsive Design & Theme Support**: Supports light, dark, and system themes, with a mobile bottom navigation bar and touch-friendly layouts.
 
 ---
 
-## 🛠️ Technology Stack
+## Tech Stack
 
-- **Framework**: Pure React 19 SPA + React Router v7
-- **Bundler**: Vite (lightning fast compilation & HMR)
-- **Language**: Strict TypeScript (`strict: true`, zero `any` leaks)
-- **Styling**: Tailwind CSS with charcoal dark theme and indigo/violet accents
-- **Database**: Google Cloud Firebase Firestore (`firebase/firestore`, `firestore.rules`)
-- **State & Storage**: Reactive offline-first repository with localStorage sync
-- **Icons**: Lucide React
+- **Frontend**: React 19, TypeScript (strict), React Router v7, Vite
+- **Styling**: Tailwind CSS
+- **Database & Auth**: Firebase Firestore (with IndexedDB persistence) and Firebase Authentication (Google Sign-In, Email/Password, Anonymous)
+- **Charts & Icons**: Recharts, Lucide React
 
 ---
 
-## 🚀 Getting Started
+## Local Setup
 
-### 1. Install Dependencies
-\`\`\`bash
+### 1. Install dependencies
+
+```bash
+cd LearnVault
 npm install
-\`\`\`
+```
 
-### 2. Configure Firebase Firestore (Optional)
-To sync with Firebase Firestore, add your credentials in `.env.local`:
-\`\`\`env
+### 2. Configure Firebase
+
+Create a `.env.local` file inside `LearnVault/` (see `.env.example`):
+
+```env
 VITE_FIREBASE_API_KEY=your-api-key
-VITE_FIREBASE_AUTH_DOMAIN=your-app.firebaseapp.com
+VITE_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
 VITE_FIREBASE_PROJECT_ID=your-project-id
-VITE_FIREBASE_STORAGE_BUCKET=your-app.appspot.com
+VITE_FIREBASE_STORAGE_BUCKET=your-project.firebasestorage.app
 VITE_FIREBASE_MESSAGING_SENDER_ID=your-sender-id
 VITE_FIREBASE_APP_ID=your-app-id
-\`\`\`
-*(If keys are not supplied, LearnVault operates in local offline-first storage mode with rich technical seed data so everything is immediately usable).*
+VITE_FIREBASE_MEASUREMENT_ID=your-measurement-id
+```
 
-### 3. Run Development Server
-\`\`\`bash
+If no Firebase keys are provided, the app runs in local offline mode using `localStorage` with initial seed data.
+
+### 3. Configure Firestore Rules & Authentication
+
+In the Firebase Console for your project:
+
+1. Create a **Firestore Database** and publish the security rules from `firestore.rules`.
+2. Under **Authentication -> Sign-in method**, enable **Google** (and **Email/Password** if needed).
+3. Under **Authentication -> Settings -> Authorized domains**, add `localhost` for local testing and your production domain after deploying.
+
+### 4. Run the development server
+
+```bash
 npm run dev
-\`\`\`
-Visit **`http://localhost:3000`**.
+```
 
-### 4. Build Pure Static Bundle
-\`\`\`bash
+The app runs at `http://localhost:3000`.
+
+### 5. Build for production
+
+```bash
 npm run build
-\`\`\`
-Outputs static files in `dist/` ready to be served by any CDN, Firebase Hosting, Vercel, or static web server.
+```
+
+---
+
+## Deploying to Vercel
+
+1. Push the repository to GitHub (`.env.local` is excluded via `.gitignore`).
+2. Import the repository in Vercel and set **Root Directory** to `LearnVault`.
+3. Keep the framework preset as **Vite** (`npm run build`, output directory `dist`). `vercel.json` is included to rewrite client-side routes to `index.html`.
+4. Add all `VITE_FIREBASE_*` variables from `.env.local` under **Project Settings -> Environment Variables** and deploy.
+5. Add the generated `*.vercel.app` domain to Firebase Console under **Authentication -> Settings -> Authorized domains**.
+
+---
+
+## Project Structure
+
+```text
+LearnVault/
+├── firestore.rules            # Per-user Firestore security rules
+├── vercel.json                # SPA routing rewrite for Vercel
+├── .env.example               # Environment variable template
+└── src/
+    ├── components/
+    │   ├── capture/           # QuickSave modal
+    │   ├── common/            # CommandPalette, ToastContainer
+    │   ├── layout/            # Header, Sidebar, MobileBottomNav
+    │   └── timer/             # Focus timer and ambient audio modal
+    ├── context/
+    │   ├── AppContext.tsx     # Global state, auth, and Firestore sync
+    │   └── ThemeContext.tsx   # Light/dark/system theme management
+    ├── lib/
+    │   ├── ambientAudio.ts    # Web Audio API focus sound generator
+    │   ├── firebase.ts        # Firebase app, auth, and Firestore init
+    │   ├── firestoreSync.ts   # Multi-collection Firestore sync engine
+    │   ├── metadata.ts        # Client-side URL metadata extractor
+    │   └── store.ts           # Offline-first repository layer
+    ├── pages/                 # Route views (Dashboard, Library, Graph, etc.)
+    └── types/                 # Shared TypeScript interfaces
+```
