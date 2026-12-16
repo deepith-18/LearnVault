@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import type { User as FirebaseUser } from 'firebase/auth';
 import {
   Profile,
   Resource,
@@ -15,6 +16,16 @@ import {
   MasteryStatus,
 } from '@/types';
 import { store } from '@/lib/store';
+import {
+  isFirebaseConfigured,
+  onAuthChange,
+  signInWithGoogle,
+  signInWithEmail,
+  signUpWithEmail,
+  signInAnon,
+  signOutUser,
+} from '@/lib/firebase';
+import type { SyncStatus } from '@/lib/firestoreSync';
 
 export interface ToastNotification {
   id: string;
@@ -75,6 +86,18 @@ interface AppContextType {
   removeToast: (id: string) => void;
   globalSearch: string;
   setGlobalSearch: (q: string) => void;
+  isCommandPaletteOpen: boolean;
+  setIsCommandPaletteOpen: (open: boolean) => void;
+  authUser: FirebaseUser | null;
+  syncStatus: SyncStatus;
+  lastSyncedAt: string | null;
+  syncNow: () => Promise<void>;
+  pushLocalToCloud: () => Promise<void>;
+  signInGoogle: () => Promise<void>;
+  signInEmail: (email: string, password: string) => Promise<void>;
+  signUpEmail: (email: string, password: string) => Promise<void>;
+  signInGuest: () => Promise<void>;
+  signOut: () => Promise<void>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -91,8 +114,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [revisions, setRevisions] = useState<RevisionSchedule[]>([]);
   const [stats, setStats] = useState<DashboardStats>(store.getDashboardStats());
   const [isQuickSaveOpen, setIsQuickSaveOpen] = useState(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
   const [globalSearch, setGlobalSearch] = useState('');
+  const [authUser, setAuthUser] = useState<FirebaseUser | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('local');
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
 
   // Active Learning Timer State
   const [activeTimer, setActiveTimer] = useState<ActiveTimer>({
@@ -116,6 +143,51 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refreshData();
+  }, [refreshData]);
+
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Firebase Auth & Firestore Real-Time Hydration
+  useEffect(() => {
+    if (!isFirebaseConfigured) {
+      setSyncStatus('local');
+      return;
+    }
+    const unsub = onAuthChange(async (user) => {
+      setAuthUser(user);
+      if (user) {
+        setSyncStatus('syncing');
+        try {
+          await store.hydrateFromFirestore(user.uid, () => {
+            refreshData();
+            setLastSyncedAt(new Date().toISOString());
+          });
+          refreshData();
+          setSyncStatus('synced');
+          setLastSyncedAt(new Date().toISOString());
+        } catch (err) {
+          console.error('Firestore hydration failed:', err);
+          setSyncStatus('error');
+        }
+      } else {
+        store.stopFirestoreListener();
+        setSyncStatus('local');
+      }
+    });
+    return () => {
+      unsub();
+      store.stopFirestoreListener();
+    };
   }, [refreshData]);
 
   // Timer tick interval
@@ -357,6 +429,81 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const syncNow = async () => {
+    if (!authUser) {
+      addToast({ title: 'Sign in to sync with Firestore', type: 'info' });
+      return;
+    }
+    setSyncStatus('syncing');
+    try {
+      await store.hydrateFromFirestore(authUser.uid, refreshData);
+      refreshData();
+      setSyncStatus('synced');
+      setLastSyncedAt(new Date().toISOString());
+      addToast({ title: 'Synced with Firestore', type: 'success' });
+    } catch {
+      setSyncStatus('error');
+      addToast({ title: 'Firestore sync failed', type: 'error' });
+    }
+  };
+
+  const pushLocalToCloud = async () => {
+    if (!authUser) return;
+    setSyncStatus('syncing');
+    try {
+      await store.pushLocalToFirestore(authUser.uid);
+      setSyncStatus('synced');
+      setLastSyncedAt(new Date().toISOString());
+      addToast({ title: 'Local workspace pushed to Firestore', type: 'success' });
+    } catch {
+      setSyncStatus('error');
+      addToast({ title: 'Failed to push workspace to Firestore', type: 'error' });
+    }
+  };
+
+  const signInGoogle = async () => {
+    try {
+      await signInWithGoogle();
+      addToast({ title: 'Signed in with Google', type: 'success' });
+    } catch (err: any) {
+      addToast({ title: 'Google sign-in failed', message: err?.message, type: 'error' });
+    }
+  };
+
+  const signInEmail = async (email: string, password: string) => {
+    try {
+      await signInWithEmail(email, password);
+      addToast({ title: 'Signed in to LearnVault Cloud', type: 'success' });
+    } catch (err: any) {
+      addToast({ title: 'Sign-in failed', message: err?.message, type: 'error' });
+    }
+  };
+
+  const signUpEmail = async (email: string, password: string) => {
+    try {
+      await signUpWithEmail(email, password);
+      addToast({ title: 'Account created & synced', type: 'success' });
+    } catch (err: any) {
+      addToast({ title: 'Sign-up failed', message: err?.message, type: 'error' });
+    }
+  };
+
+  const signInGuest = async () => {
+    try {
+      await signInAnon();
+      addToast({ title: 'Connected with Anonymous Cloud Sync', type: 'success' });
+    } catch (err: any) {
+      addToast({ title: 'Anonymous sign-in failed', message: err?.message, type: 'error' });
+    }
+  };
+
+  const signOut = async () => {
+    await signOutUser();
+    store.stopFirestoreListener();
+    setSyncStatus('local');
+    addToast({ title: 'Signed out. Using local offline cache.', type: 'info' });
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -396,6 +543,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         removeToast,
         globalSearch,
         setGlobalSearch,
+        isCommandPaletteOpen,
+        setIsCommandPaletteOpen,
+        authUser,
+        syncStatus,
+        lastSyncedAt,
+        syncNow,
+        pushLocalToCloud,
+        signInGoogle,
+        signInEmail,
+        signUpEmail,
+        signInGuest,
+        signOut,
       }}
     >
       {children}

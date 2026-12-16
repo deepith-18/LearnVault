@@ -5,6 +5,7 @@ import { AppProvider } from '@/context/AppContext';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Header } from '@/components/layout/Header';
 import { ToastContainer } from '@/components/common/ToastContainer';
+import { CommandPalette } from '@/components/common/CommandPalette';
 import { QuickSaveModal } from '@/components/capture/QuickSaveModal';
 
 // Standard React Pages
@@ -15,6 +16,7 @@ import PlannerPage from '@/pages/Planner';
 import NotesPage from '@/pages/Notes';
 import ReviewPage from '@/pages/Review';
 import AnalyticsPage from '@/pages/Analytics';
+import KnowledgeGraphPage from '@/pages/KnowledgeGraph';
 import SettingsPage from '@/pages/Settings';
 import QuickSavePage from '@/pages/QuickSave';
 import MobileCapturePage from '@/pages/MobileCapture';
@@ -48,7 +50,7 @@ export default function App() {
             {/* Main Content Area */}
             <div className="flex-1 flex flex-col h-full overflow-hidden">
               <Header onMenuClick={() => setIsMobileMenuOpen(true)} />
-              <main className="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-950/40 dark:bg-charcoal-950/40">
+              <main className="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50/80 dark:bg-charcoal-950/40">
                 <Routes>
                   <Route path="/" element={<DashboardPage />} />
                   <Route path="/library" element={<LibraryPage />} />
@@ -56,6 +58,7 @@ export default function App() {
                   <Route path="/planner" element={<PlannerPage />} />
                   <Route path="/notes" element={<NotesPage />} />
                   <Route path="/review" element={<ReviewPage />} />
+                  <Route path="/graph" element={<KnowledgeGraphPage />} />
                   <Route path="/analytics" element={<AnalyticsPage />} />
                   <Route path="/settings" element={<SettingsPage />} />
                   <Route path="/quick-save" element={<QuickSavePage />} />
@@ -65,6 +68,7 @@ export default function App() {
             </div>
 
             {/* Global Modals & Notifications */}
+            <CommandPalette />
             <QuickSaveModal />
             <ToastContainer />
           </div>

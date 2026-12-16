@@ -160,22 +160,22 @@ function LibraryContent() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
             <BookOpen className="w-6 h-6 text-brand-400" />
             <span>Learning Library</span>
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Browse, filter, and master your technical resources ({filteredResources.length} total)
           </p>
         </div>
 
         <div className="flex items-center gap-2.5">
           {/* View toggle */}
-          <div className="flex rounded-xl bg-slate-900 border border-slate-800 p-0.5">
+          <div className="flex rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-0.5">
             <button
               onClick={() => setViewMode('grid')}
               className={`p-1.5 rounded-lg ${
-                viewMode === 'grid' ? 'bg-slate-800 text-white' : 'text-slate-400'
+                viewMode === 'grid' ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'
               }`}
               title="Grid View"
             >
@@ -184,7 +184,7 @@ function LibraryContent() {
             <button
               onClick={() => setViewMode('list')}
               className={`p-1.5 rounded-lg ${
-                viewMode === 'list' ? 'bg-slate-800 text-white' : 'text-slate-400'
+                viewMode === 'list' ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'
               }`}
               title="List View"
             >
@@ -197,7 +197,7 @@ function LibraryContent() {
             className={`px-3 py-2 rounded-xl text-xs font-medium border transition-colors ${
               showArchived
                 ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'
+                : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:text-white'
             }`}
           >
             <Archive className="w-3.5 h-3.5 inline mr-1" />
@@ -215,16 +215,16 @@ function LibraryContent() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-2xl bg-slate-900/80 dark:bg-charcoal-900/80 border border-slate-800 space-y-3">
+      <div className="p-4 rounded-2xl bg-white dark:bg-charcoal-900/80 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-800 space-y-3">
         {/* Search input */}
         <div className="relative">
-          <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400 pointer-events-none" />
+          <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500 dark:text-slate-400 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by title, description, URL, tag, or concept..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-brand-500"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-500"
           />
         </div>
 
@@ -234,7 +234,7 @@ function LibraryContent() {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-500"
+            className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
           >
             <option value="all">All Statuses</option>
             <option value="to_watch">To Watch</option>
@@ -247,7 +247,7 @@ function LibraryContent() {
           <select
             value={selectedPlatform}
             onChange={(e) => setSelectedPlatform(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-500"
+            className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
           >
             <option value="all">All Platforms</option>
             <option value="youtube">YouTube</option>
@@ -265,7 +265,7 @@ function LibraryContent() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-500"
+            className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
           >
             <option value="all">All Categories</option>
             {categories.map((c) => (
@@ -279,7 +279,7 @@ function LibraryContent() {
           <select
             value={selectedPriority}
             onChange={(e) => setSelectedPriority(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-500"
+            className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -292,7 +292,7 @@ function LibraryContent() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-500 col-span-2 sm:col-span-1"
+            className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500 col-span-2 sm:col-span-1"
           >
             <option value="recently_saved">Recently Saved</option>
             <option value="oldest_saved">Oldest Saved</option>
@@ -305,10 +305,10 @@ function LibraryContent() {
 
       {/* Empty State */}
       {filteredResources.length === 0 && (
-        <div className="p-12 text-center rounded-2xl bg-slate-900/60 border border-dashed border-slate-800">
+        <div className="p-12 text-center rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-dashed border-slate-200 dark:border-slate-800">
           <BookOpen className="w-10 h-10 text-slate-600 mx-auto mb-3" />
-          <h3 className="text-sm font-semibold text-white">No resources found</h3>
-          <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-white">No resources found</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
             Try adjusting your search query, status filters, or capture a new technical link.
           </p>
           <button
@@ -332,12 +332,12 @@ function LibraryContent() {
             return (
               <div
                 key={res.id}
-                className="rounded-2xl bg-slate-900/80 dark:bg-charcoal-900/80 border border-slate-800/80 hover:border-slate-700 transition-all flex flex-col justify-between overflow-hidden group shadow-lg"
+                className="rounded-2xl bg-white dark:bg-charcoal-900/80 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:border-slate-700 transition-all flex flex-col justify-between overflow-hidden group shadow-lg"
               >
                 <div>
                   {/* Thumbnail Banner */}
                   {res.thumbnail_url && (
-                    <div className="h-36 w-full relative overflow-hidden bg-slate-950">
+                    <div className="h-36 w-full relative overflow-hidden bg-slate-50 dark:bg-slate-950">
                       <img
                         src={res.thumbnail_url}
                         alt={res.title}
@@ -368,14 +368,14 @@ function LibraryContent() {
                     )}
 
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-white group-hover:text-brand-300 transition-colors line-clamp-2">
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-brand-300 transition-colors line-clamp-2">
                         {res.title}
                       </h3>
                       <a
                         href={res.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-slate-400 hover:text-white p-1"
+                        className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white p-1"
                         title="Open external URL"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -383,7 +383,7 @@ function LibraryContent() {
                     </div>
 
                     {res.description && (
-                      <p className="text-xs text-slate-400 line-clamp-2">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
                         {res.description}
                       </p>
                     )}
@@ -397,14 +397,14 @@ function LibraryContent() {
                     {/* Metadata chips */}
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
                       {res.category && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60 font-medium">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60 font-medium">
                           {res.category.name}
                         </span>
                       )}
                       {res.tags?.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/60 text-slate-400 border border-slate-700/40"
+                          className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700/40"
                         >
                           #{tag}
                         </span>
@@ -414,12 +414,12 @@ function LibraryContent() {
                 </div>
 
                 {/* Footer Controls */}
-                <div className="p-4 pt-3 border-t border-slate-800/80 bg-slate-950/30 flex items-center justify-between gap-2">
+                <div className="p-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 bg-slate-950/30 flex items-center justify-between gap-2">
                   {/* Status Dropdown */}
                   <select
                     value={res.status}
                     onChange={(e) => handleStatusChange(res, e.target.value as ResourceStatus)}
-                    className="text-[11px] px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none"
+                    className="text-[11px] px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 focus:outline-none"
                   >
                     <option value="to_watch">To Watch</option>
                     <option value="in_progress">In Progress</option>
@@ -443,7 +443,7 @@ function LibraryContent() {
                     {/* Reflection note */}
                     <button
                       onClick={() => handleCreateReflectionNote(res)}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+                      className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-600 dark:text-slate-300"
                       title="Write Learning Note"
                     >
                       <FileText className="w-3.5 h-3.5" />
@@ -452,7 +452,7 @@ function LibraryContent() {
                     {/* Archive */}
                     <button
                       onClick={() => handleToggleArchive(res)}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white"
+                      className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white"
                       title={res.is_archived ? 'Unarchive' : 'Archive'}
                     >
                       <Archive className="w-3.5 h-3.5" />
@@ -461,7 +461,7 @@ function LibraryContent() {
                     {/* Delete */}
                     <button
                       onClick={() => deleteResource(res.id)}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/40 text-slate-400 hover:text-rose-400"
+                      className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-900/40 text-slate-400 hover:text-rose-400"
                       title="Delete"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -474,7 +474,7 @@ function LibraryContent() {
         </div>
       ) : (
         /* List View */
-        <div className="rounded-2xl bg-slate-900/80 dark:bg-charcoal-900/80 border border-slate-800 divide-y divide-slate-800/80 overflow-hidden">
+        <div className="rounded-2xl bg-white dark:bg-charcoal-900/80 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-800 divide-y divide-slate-800/80 overflow-hidden">
           {filteredResources.map((res) => {
             const plat = getPlatformInfo(res.platform);
             const priorityBadge = getPriorityBadge(res.priority);
@@ -494,12 +494,12 @@ function LibraryContent() {
                       href={res.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-semibold text-white hover:text-brand-300 flex items-center gap-1.5"
+                      className="text-xs font-semibold text-slate-900 dark:text-white hover:text-brand-300 flex items-center gap-1.5"
                     >
                       <span className="truncate">{res.title}</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                      <ExternalLink className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 flex-shrink-0" />
                     </a>
-                    <p className="text-[11px] text-slate-400 line-clamp-1">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
                       {res.category?.name || 'Uncategorized'} • {res.description || res.why_saved}
                     </p>
                   </div>
@@ -512,7 +512,7 @@ function LibraryContent() {
                   <select
                     value={res.status}
                     onChange={(e) => handleStatusChange(res, e.target.value as ResourceStatus)}
-                    className="text-[11px] px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none"
+                    className="text-[11px] px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 focus:outline-none"
                   >
                     <option value="to_watch">To Watch</option>
                     <option value="in_progress">In Progress</option>
@@ -530,7 +530,7 @@ function LibraryContent() {
 
                   <button
                     onClick={() => deleteResource(res.id)}
-                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/40 text-slate-400 hover:text-rose-400"
+                    className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-900/40 text-slate-400 hover:text-rose-400"
                     title="Delete"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -547,7 +547,7 @@ function LibraryContent() {
 
 export default function LibraryPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-xs text-slate-400">Loading library...</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">Loading library...</div>}>
       <LibraryContent />
     </Suspense>
   );

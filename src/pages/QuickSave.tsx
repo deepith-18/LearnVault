@@ -9,12 +9,12 @@ export default function QuickSavePage() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 animate-fade-in py-8">
-      <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-4">
+      <div className="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-4">
         <div className="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center mx-auto">
           <BookmarkPlus className="w-6 h-6" />
         </div>
-        <h1 className="text-2xl font-bold text-white">Capture Knowledge into LearnVault</h1>
-        <p className="text-xs text-slate-400 max-w-md mx-auto">
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Capture Knowledge into LearnVault</h1>
+        <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
           Save technical tutorials, videos, reels, and articles from YouTube, Instagram, LinkedIn,
           GitHub, or any website.
         </p>
@@ -30,12 +30,12 @@ export default function QuickSavePage() {
 
       {/* Cross-device capture guides */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-semibold text-white">
+        <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-900 dark:text-white">
             <Smartphone className="w-4 h-4 text-brand-400" />
             <span>Mobile Capture & iOS Shortcuts</span>
           </div>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
             LearnVault supports Web Share Target on modern browsers. You can also configure an iOS
             Shortcut to post directly to your vault.
           </p>
@@ -47,12 +47,12 @@ export default function QuickSavePage() {
           </Link>
         </div>
 
-        <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-semibold text-white">
+        <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-900 dark:text-white">
             <Globe className="w-4 h-4 text-violet-400" />
             <span>Browser Bookmarklet</span>
           </div>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
             Drag the 1-click bookmarklet to your browser bookmarks bar to save any page in 1 click
             without switching tabs.
           </p>

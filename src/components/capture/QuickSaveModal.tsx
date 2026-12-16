@@ -153,27 +153,27 @@ export function QuickSaveModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-      <div className="bg-slate-900 dark:bg-charcoal-900 border border-slate-700/80 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="bg-white dark:bg-charcoal-900 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-700/80 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-brand-500/20 text-brand-400">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-white">Save Resource to LearnVault</h2>
-              <p className="text-xs text-slate-400">Capture technical links, videos, and documentation</p>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white">Save Resource to LearnVault</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Capture technical links, videos, and documentation</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             {/* Mode switch */}
-            <div className="flex rounded-lg bg-slate-800/80 p-0.5 border border-slate-700/60 text-xs font-medium">
+            <div className="flex rounded-lg bg-slate-100 dark:bg-slate-800/80 p-0.5 border border-slate-200 dark:border-slate-700/60 text-xs font-medium">
               <button
                 type="button"
                 onClick={() => setMode('detailed')}
                 className={`px-2.5 py-1 rounded-md transition-colors ${
-                  mode === 'detailed' ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-white'
+                  mode === 'detailed' ? 'bg-brand-600 text-white shadow' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 Detailed
@@ -182,7 +182,7 @@ export function QuickSaveModal() {
                 type="button"
                 onClick={() => setMode('fast')}
                 className={`px-2.5 py-1 rounded-md transition-colors flex items-center gap-1 ${
-                  mode === 'fast' ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-white'
+                  mode === 'fast' ? 'bg-brand-600 text-white shadow' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <Zap className="w-3 h-3 text-amber-400" />
@@ -192,7 +192,7 @@ export function QuickSaveModal() {
 
             <button
               onClick={handleClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+              className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-slate-800"
             >
               <X className="w-5 h-5" />
             </button>
@@ -207,7 +207,7 @@ export function QuickSaveModal() {
               <AlertTriangle className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
               <div className="flex-1 text-xs">
                 <p className="font-semibold text-amber-300">Duplicate URL Detected</p>
-                <p className="text-slate-300 mt-0.5">
+                <p className="text-slate-600 dark:text-slate-300 mt-0.5">
                   This link is already in your vault as &quot;{duplicateWarning.title}&quot;.
                 </p>
                 <button
@@ -227,26 +227,26 @@ export function QuickSaveModal() {
 
           {/* URL Input & Auto-Extract Button */}
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
               Resource URL <span className="text-rose-400">*</span>
             </label>
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <LinkIcon className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                <LinkIcon className="w-4 h-4 absolute left-3 top-3 text-slate-500 dark:text-slate-400" />
                 <input
                   type="url"
                   required
                   value={url}
                   onChange={(e) => handleUrlChange(e.target.value)}
                   placeholder="https://youtube.com/watch?v=..., https://github.com/..."
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
                 />
               </div>
               <button
                 type="button"
                 onClick={handleExtractMetadata}
                 disabled={isExtracting || !url}
-                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5 disabled:opacity-50 transition-colors"
+                className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5 disabled:opacity-50 transition-colors"
               >
                 {isExtracting ? (
                   <Loader2 className="w-4 h-4 animate-spin text-brand-400" />
@@ -257,7 +257,7 @@ export function QuickSaveModal() {
               </button>
             </div>
             {extractMessage && (
-              <p className="text-[11px] text-slate-400 mt-1">{extractMessage}</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">{extractMessage}</p>
             )}
           </div>
 
@@ -265,7 +265,7 @@ export function QuickSaveModal() {
           {mode === 'fast' ? (
             <div className="space-y-4 pt-2">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                   Quick Note / Context (Optional)
                 </label>
                 <textarea
@@ -273,10 +273,10 @@ export function QuickSaveModal() {
                   onChange={(e) => setWhySaved(e.target.value)}
                   placeholder="e.g. Great explanation of WebSockets concurrency; review before Friday."
                   rows={3}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
                 />
               </div>
-              <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40 text-xs text-slate-400">
+              <div className="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/40 text-xs text-slate-500 dark:text-slate-400">
                 ⚡ Fast Save will automatically detect the platform and save the link with default tags. You can organize, schedule, or categorize it later in your Library.
               </div>
             </div>
@@ -286,7 +286,7 @@ export function QuickSaveModal() {
               {/* Title & Platform */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                     Title
                   </label>
                   <input
@@ -294,17 +294,17 @@ export function QuickSaveModal() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. System Design Vector Clocks"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                     Platform
                   </label>
                   <select
                     value={platform}
                     onChange={(e) => setPlatform(e.target.value as Platform)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                   >
                     <option value="youtube">YouTube</option>
                     <option value="instagram">Instagram</option>
@@ -321,7 +321,7 @@ export function QuickSaveModal() {
 
               {/* Description */}
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                   Summary / Key Takeaway
                 </label>
                 <textarea
@@ -329,20 +329,20 @@ export function QuickSaveModal() {
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Short description of the content..."
                   rows={2}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
                 />
               </div>
 
               {/* Category, Priority, Duration */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                     Category
                   </label>
                   <select
                     value={categoryId}
                     onChange={(e) => setCategoryId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                   >
                     {categories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -353,13 +353,13 @@ export function QuickSaveModal() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                     Priority
                   </label>
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as Priority)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                   >
                     <option value="urgent">Urgent</option>
                     <option value="high">High</option>
@@ -369,7 +369,7 @@ export function QuickSaveModal() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                     Est. Duration (min)
                   </label>
                   <input
@@ -378,14 +378,14 @@ export function QuickSaveModal() {
                     step={5}
                     value={estimatedDuration}
                     onChange={(e) => setEstimatedDuration(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                   />
                 </div>
               </div>
 
               {/* Why I saved this */}
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                   Why I Saved This
                 </label>
                 <input
@@ -393,14 +393,14 @@ export function QuickSaveModal() {
                   value={whySaved}
                   onChange={(e) => setWhySaved(e.target.value)}
                   placeholder="e.g. Critical for next sprint cluster migration"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
                 />
               </div>
 
               {/* Tags & Schedule Date */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                     Tags (comma separated)
                   </label>
                   <input
@@ -408,19 +408,19 @@ export function QuickSaveModal() {
                     value={tagsInput}
                     onChange={(e) => setTagsInput(e.target.value)}
                     placeholder="React, Architecture, Docker..."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                     Schedule For Learning (Optional)
                   </label>
                   <input
                     type="date"
                     value={scheduledDate}
                     onChange={(e) => setScheduledDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                   />
                 </div>
               </div>
@@ -428,11 +428,11 @@ export function QuickSaveModal() {
           )}
 
           {/* Modal Footer Actions */}
-          <div className="pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={handleClose}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-slate-800 transition-colors"
             >
               Cancel
             </button>

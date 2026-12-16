@@ -9,6 +9,7 @@ import {
   StickyNote,
   RotateCcw,
   BarChart3,
+  Network,
   Settings,
   Flame,
   Clock,
@@ -48,14 +49,15 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
     },
     { label: 'My Notes', href: '/notes', icon: StickyNote },
     { label: 'Review & Revision', href: '/review', icon: RotateCcw },
+    { label: 'Knowledge Graph', href: '/graph', icon: Network },
     { label: 'Progress & Analytics', href: '/analytics', icon: BarChart3 },
     { label: 'Settings', href: '/settings', icon: Settings },
   ];
 
   return (
-    <aside className="w-64 h-full flex flex-col bg-slate-900/90 dark:bg-charcoal-950/95 border-r border-slate-800/80 backdrop-blur-md select-none">
+    <aside className="w-64 h-full flex flex-col bg-white dark:bg-charcoal-950/95 border-r border-slate-200 dark:border-slate-800/80 backdrop-blur-md select-none">
       {/* Brand Header */}
-      <div className="h-16 flex items-center justify-between px-5 border-b border-slate-800/80">
+      <div className="h-16 flex items-center justify-between px-5 border-b border-slate-200 dark:border-slate-800/80">
         <Link
           to="/"
           onClick={onClose}
@@ -65,13 +67,13 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <div className="font-bold text-base tracking-tight text-white flex items-center gap-1.5">
+            <div className="font-bold text-base tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
               LearnVault
-              <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30">
+              <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-300 border border-brand-500/30">
                 Hub
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">Personal Knowledge Engine</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">Personal Knowledge Engine</p>
           </div>
         </Link>
       </div>
@@ -110,16 +112,16 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
                 className={cn(
                   'w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left',
                   isActive
-                    ? 'bg-brand-600/15 text-brand-400 dark:text-brand-300 font-semibold'
-                    : 'text-slate-300 hover:bg-slate-800/60 hover:text-white'
+                    ? 'bg-brand-600/10 dark:bg-brand-600/15 text-brand-600 dark:text-brand-300 font-semibold'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white'
                 )}
               >
                 <div className="flex items-center gap-3">
-                  <Icon className="w-4 h-4 text-brand-400" />
+                  <Icon className="w-4 h-4 text-brand-500 dark:text-brand-400" />
                   <span>{item.label}</span>
                 </div>
                 {item.badge && (
-                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-300">
+                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-300">
                     {item.badge}
                   </span>
                 )}
@@ -135,21 +137,21 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
               className={cn(
                 'flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                 isActive
-                  ? 'bg-brand-600/15 text-brand-400 dark:text-brand-300 font-semibold border-l-2 border-brand-500'
-                  : 'text-slate-300 hover:bg-slate-800/60 hover:text-white'
+                  ? 'bg-brand-600/10 dark:bg-brand-600/15 text-brand-600 dark:text-brand-300 font-semibold border-l-2 border-brand-500'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white'
               )}
             >
               <div className="flex items-center gap-3">
                 <Icon
                   className={cn(
                     'w-4 h-4',
-                    isActive ? 'text-brand-400' : 'text-slate-400'
+                    isActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400'
                   )}
                 />
                 <span>{item.label}</span>
               </div>
               {item.count !== undefined && item.count > 0 && (
-                <span className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700/60">
+                <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700/60">
                   {item.count}
                 </span>
               )}
@@ -160,21 +162,21 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
 
       {/* Active Timer Pill if running */}
       {activeTimer.secondsElapsed > 0 && (
-        <div className="mx-3 mb-3 p-3 rounded-xl bg-brand-950/40 border border-brand-500/30 flex items-center justify-between">
+        <div className="mx-3 mb-3 p-3 rounded-xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-500/30 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
             <div className="text-xs">
-              <p className="font-medium text-white truncate max-w-[110px]">
+              <p className="font-medium text-slate-900 dark:text-white truncate max-w-[110px]">
                 {activeTimer.resourceTitle || 'Focus Session'}
               </p>
-              <p className="text-[11px] text-brand-300 font-mono">
+              <p className="text-[11px] text-brand-600 dark:text-brand-300 font-mono">
                 {formatSeconds(activeTimer.secondsElapsed)}
               </p>
             </div>
           </div>
           <Link
             to="/planner"
-            className="text-xs text-brand-400 hover:underline flex items-center gap-0.5"
+            className="text-xs text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-0.5"
           >
             <span>Timer</span>
             <ChevronRight className="w-3 h-3" />
@@ -183,21 +185,21 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
       )}
 
       {/* User & Streak Footer */}
-      <div className="p-3 border-t border-slate-800/80 bg-slate-950/40">
-        <div className="flex items-center justify-between px-2 py-1.5 rounded-lg bg-slate-800/40 border border-slate-700/40">
+      <div className="p-3 border-t border-slate-200 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-950/40">
+        <div className="flex items-center justify-between px-2 py-1.5 rounded-lg bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/40 shadow-sm dark:shadow-none">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-500 to-violet-500 flex items-center justify-center text-xs font-bold text-white shadow">
               {profile.full_name?.charAt(0) || 'U'}
             </div>
             <div className="text-left">
-              <p className="text-xs font-medium text-white truncate max-w-[90px]">
+              <p className="text-xs font-medium text-slate-900 dark:text-white truncate max-w-[90px]">
                 {profile.full_name || 'My Vault'}
               </p>
-              <p className="text-[10px] text-slate-400">Target: {profile.daily_target_minutes}m</p>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">Target: {profile.daily_target_minutes}m</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1 px-2 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold">
+          <div className="flex items-center gap-1 px-2 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-semibold">
             <Flame className="w-3.5 h-3.5 fill-amber-500" />
             <span>{stats.currentStreakDays}d</span>
           </div>

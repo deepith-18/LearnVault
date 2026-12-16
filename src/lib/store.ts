@@ -15,16 +15,14 @@ import {
   ResourceStatus,
   MasteryStatus,
 } from '@/types';
-import { db, isFirebaseConfigured } from './firebase';
 import {
-  collection,
-  doc,
-  setDoc,
-  deleteDoc,
-  getDocs,
-  query,
-  where,
-} from 'firebase/firestore';
+  FIRESTORE_COLLECTIONS,
+  syncDocToFirestore,
+  deleteDocFromFirestore,
+  pullUserWorkspaceFromFirestore,
+  pushAllToFirestore,
+  subscribeUserWorkspace,
+} from './firestoreSync';
 
 const STORAGE_KEYS = {
   USER: 'learnvault_user',
@@ -419,8 +417,132 @@ export function getInitialRevisions(): RevisionSchedule[] {
 
 // Storage Manager Class
 class LearnVaultStore {
+  private activeUid: string | null = null;
+  private firestoreUnsub: (() => void) | null = null;
+
   private isBrowser(): boolean {
     return typeof window !== 'undefined';
+  }
+
+  setActiveUid(uid: string | null): void {
+    this.activeUid = uid;
+  }
+
+  getActiveUid(): string | null {
+    return this.activeUid || this.getProfile().id;
+  }
+
+  async hydrateFromFirestore(uid: string, onRemoteUpdate?: () => void): Promise<void> {
+    this.activeUid = uid;
+    const remote = await pullUserWorkspaceFromFirestore(uid);
+
+    const hasRemoteData =
+      remote.resources.length > 0 ||
+      remote.notes.length > 0 ||
+      remote.collections.length > 0 ||
+      remote.sessions.length > 0 ||
+      remote.tasks.length > 0 ||
+      remote.revisions.length > 0;
+
+    if (hasRemoteData) {
+      if (remote.profile) {
+        const mergedProfile: Profile = { ...this.getProfile(), ...remote.profile, id: uid };
+        if (this.isBrowser()) {
+          localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(mergedProfile));
+        }
+      }
+      if (remote.categories.length > 0) this.saveCategories(remote.categories);
+      if (remote.resources.length > 0) this.saveResources(remote.resources);
+      if (remote.collections.length > 0) this.saveCollections(remote.collections);
+      if (remote.notes.length > 0) this.saveNotes(remote.notes);
+      if (remote.sessions.length > 0) this.saveSessions(remote.sessions);
+      if (remote.tasks.length > 0) this.saveTasks(remote.tasks);
+      if (remote.reminders.length > 0) this.saveReminders(remote.reminders);
+      if (remote.revisions.length > 0) this.saveRevisions(remote.revisions);
+    } else {
+      // First-time cloud user: push existing local workspace up to Firestore
+      await this.pushLocalToFirestore(uid);
+    }
+
+    if (this.firestoreUnsub) {
+      this.firestoreUnsub();
+    }
+    this.firestoreUnsub = subscribeUserWorkspace(uid, {
+      onResources: (items) => {
+        if (items.length > 0) {
+          this.saveResources(items);
+          onRemoteUpdate?.();
+        }
+      },
+      onCategories: (items) => {
+        if (items.length > 0) {
+          this.saveCategories(items);
+          onRemoteUpdate?.();
+        }
+      },
+      onCollections: (items) => {
+        if (items.length > 0) {
+          this.saveCollections(items);
+          onRemoteUpdate?.();
+        }
+      },
+      onNotes: (items) => {
+        if (items.length > 0) {
+          this.saveNotes(items);
+          onRemoteUpdate?.();
+        }
+      },
+      onSessions: (items) => {
+        if (items.length > 0) {
+          this.saveSessions(items);
+          onRemoteUpdate?.();
+        }
+      },
+      onTasks: (items) => {
+        if (items.length > 0) {
+          this.saveTasks(items);
+          onRemoteUpdate?.();
+        }
+      },
+      onReminders: (items) => {
+        if (items.length > 0) {
+          this.saveReminders(items);
+          onRemoteUpdate?.();
+        }
+      },
+      onRevisions: (items) => {
+        if (items.length > 0) {
+          this.saveRevisions(items);
+          onRemoteUpdate?.();
+        }
+      },
+    });
+  }
+
+  stopFirestoreListener(): void {
+    if (this.firestoreUnsub) {
+      this.firestoreUnsub();
+      this.firestoreUnsub = null;
+    }
+    this.activeUid = null;
+  }
+
+  async pushLocalToFirestore(uid: string): Promise<void> {
+    const profile = { ...this.getProfile(), id: uid };
+    if (this.isBrowser()) {
+      localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(profile));
+    }
+    await pushAllToFirestore(uid, {
+      profile,
+      resources: this.getResources(),
+      categories: this.getCategories(),
+      collections: this.getCollections(),
+      notes: this.getNotes(),
+      sessions: this.getSessions(),
+      tasks: this.getTasks(),
+      reminders: this.getReminders(),
+      revisions: this.getRevisions(),
+    });
   }
 
   // Profile
@@ -442,13 +564,12 @@ class LearnVaultStore {
     if (this.isBrowser()) {
       localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(profile));
     }
-    if (isFirebaseConfigured && db) {
-      try {
-        setDoc(doc(db, 'users', profile.id), profile, { merge: true });
-      } catch (e) {
-        console.error('Firebase saveProfile error:', e);
-      }
-    }
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.USERS,
+      profile.id,
+      profile as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
   }
 
   // Categories
@@ -488,6 +609,12 @@ class LearnVaultStore {
     };
     categories.push(newCat);
     this.saveCategories(categories);
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.CATEGORIES,
+      newCat.id,
+      newCat as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
     return newCat;
   }
 
@@ -550,9 +677,13 @@ class LearnVaultStore {
         };
         resources[index] = updated;
         this.saveResources(resources);
-        if (isFirebaseConfigured && db) {
-          setDoc(doc(db, 'resources', updated.id), updated, { merge: true });
-        }
+        const { category: _cat, ...firestoreResource } = updated;
+        void syncDocToFirestore(
+          FIRESTORE_COLLECTIONS.RESOURCES,
+          updated.id,
+          firestoreResource as unknown as Record<string, unknown>,
+          this.getActiveUid()
+        );
         return updated;
       }
     }
@@ -575,13 +706,13 @@ class LearnVaultStore {
       this.syncDailyTaskForResource(newResource);
     }
 
-    if (isFirebaseConfigured && db) {
-      try {
-        setDoc(doc(db, 'resources', newResource.id), newResource);
-      } catch (e) {
-        console.error('Firebase saveResource error:', e);
-      }
-    }
+    const { category: _cat, ...firestoreNewResource } = newResource;
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.RESOURCES,
+      newResource.id,
+      firestoreNewResource as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
 
     return newResource;
   }
@@ -589,13 +720,7 @@ class LearnVaultStore {
   deleteResource(id: string): void {
     const resources = this.getResources().filter((r) => r.id !== id);
     this.saveResources(resources);
-    if (isFirebaseConfigured && db) {
-      try {
-        deleteDoc(doc(db, 'resources', id));
-      } catch (e) {
-        console.error('Firebase deleteResource error:', e);
-      }
-    }
+    void deleteDocFromFirestore(FIRESTORE_COLLECTIONS.RESOURCES, id, this.getActiveUid());
   }
 
   // Collections
@@ -643,6 +768,12 @@ class LearnVaultStore {
         };
         collections[index] = updated;
         this.saveCollections(collections);
+        void syncDocToFirestore(
+          FIRESTORE_COLLECTIONS.COLLECTIONS,
+          updated.id,
+          updated as unknown as Record<string, unknown>,
+          this.getActiveUid()
+        );
         return updated;
       }
     }
@@ -661,6 +792,12 @@ class LearnVaultStore {
     };
     collections.push(newCol);
     this.saveCollections(collections);
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.COLLECTIONS,
+      newCol.id,
+      newCol as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
     return newCol;
   }
 
@@ -678,11 +815,18 @@ class LearnVaultStore {
     col.resources_count = col.resource_ids.length;
     col.updated_at = new Date().toISOString();
     this.saveCollections(collections);
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.COLLECTIONS,
+      col.id,
+      col as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
   }
 
   deleteCollection(id: string): void {
     const collections = this.getCollections().filter((c) => c.id !== id);
     this.saveCollections(collections);
+    void deleteDocFromFirestore(FIRESTORE_COLLECTIONS.COLLECTIONS, id, this.getActiveUid());
   }
 
   // Notes
@@ -722,6 +866,12 @@ class LearnVaultStore {
         };
         notes[index] = updated;
         this.saveNotes(notes);
+        void syncDocToFirestore(
+          FIRESTORE_COLLECTIONS.NOTES,
+          updated.id,
+          updated as unknown as Record<string, unknown>,
+          this.getActiveUid()
+        );
         return updated;
       }
     }
@@ -741,12 +891,19 @@ class LearnVaultStore {
     };
     notes.unshift(newNote);
     this.saveNotes(notes);
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.NOTES,
+      newNote.id,
+      newNote as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
     return newNote;
   }
 
   deleteNote(id: string): void {
     const notes = this.getNotes().filter((n) => n.id !== id);
     this.saveNotes(notes);
+    void deleteDocFromFirestore(FIRESTORE_COLLECTIONS.NOTES, id, this.getActiveUid());
   }
 
   // Learning Sessions
@@ -782,6 +939,12 @@ class LearnVaultStore {
     };
     sessions.unshift(newSession);
     this.saveSessions(sessions);
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.SESSIONS,
+      newSession.id,
+      newSession as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
 
     // If associated with a resource, update its actual learning duration
     if (newSession.resource_id) {
@@ -795,6 +958,13 @@ class LearnVaultStore {
         }
         res.updated_at = new Date().toISOString();
         this.saveResources(resources);
+        const { category: _cat, ...firestoreRes } = res;
+        void syncDocToFirestore(
+          FIRESTORE_COLLECTIONS.RESOURCES,
+          res.id,
+          firestoreRes as unknown as Record<string, unknown>,
+          this.getActiveUid()
+        );
       }
     }
 
@@ -830,6 +1000,13 @@ class LearnVaultStore {
     task.is_completed = !task.is_completed;
     task.completed_at = task.is_completed ? new Date().toISOString() : undefined;
     this.saveTasks(tasks);
+    const { resource: _res, ...firestoreTask } = task;
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.TASKS,
+      task.id,
+      firestoreTask as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
 
     // If task was tied to a resource and completed, optionally mark resource status
     if (task.resource_id && task.is_completed) {
@@ -839,6 +1016,13 @@ class LearnVaultStore {
         res.status = 'completed';
         res.completed_at = new Date().toISOString();
         this.saveResources(resources);
+        const { category: _cat, ...firestoreRes } = res;
+        void syncDocToFirestore(
+          FIRESTORE_COLLECTIONS.RESOURCES,
+          res.id,
+          firestoreRes as unknown as Record<string, unknown>,
+          this.getActiveUid()
+        );
       }
     }
     return task;
@@ -855,6 +1039,13 @@ class LearnVaultStore {
     };
     tasks.push(newTask);
     this.saveTasks(tasks);
+    const { resource: _res, ...firestoreTask } = newTask;
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.TASKS,
+      newTask.id,
+      firestoreTask as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
     return newTask;
   }
 
@@ -914,6 +1105,12 @@ class LearnVaultStore {
     };
     reminders.push(newRem);
     this.saveReminders(reminders);
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.REMINDERS,
+      newRem.id,
+      newRem as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
     return newRem;
   }
 
@@ -924,6 +1121,12 @@ class LearnVaultStore {
       rem.is_sent = true;
       rem.sent_at = new Date().toISOString();
       this.saveReminders(reminders);
+      void syncDocToFirestore(
+        FIRESTORE_COLLECTIONS.REMINDERS,
+        rem.id,
+        rem as unknown as Record<string, unknown>,
+        this.getActiveUid()
+      );
     }
   }
 
@@ -979,6 +1182,12 @@ class LearnVaultStore {
       if (data.mastery_status) existing.mastery_status = data.mastery_status;
       existing.updated_at = now.toISOString();
       this.saveRevisions(revisions);
+      void syncDocToFirestore(
+        FIRESTORE_COLLECTIONS.REVISIONS,
+        existing.id,
+        existing as unknown as Record<string, unknown>,
+        this.getActiveUid()
+      );
       return existing;
     }
 
@@ -998,6 +1207,12 @@ class LearnVaultStore {
     };
     revisions.push(newRev);
     this.saveRevisions(revisions);
+    void syncDocToFirestore(
+      FIRESTORE_COLLECTIONS.REVISIONS,
+      newRev.id,
+      newRev as unknown as Record<string, unknown>,
+      this.getActiveUid()
+    );
     return newRev;
   }
 

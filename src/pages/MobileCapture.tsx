@@ -54,28 +54,28 @@ function CaptureContent() {
   }, [searchParams, saveResource, addToast, navigate]);
 
   return (
-    <div className="max-w-md mx-auto my-12 p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-4">
+    <div className="max-w-md mx-auto my-12 p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-4">
       {status === 'processing' && (
         <>
           <Loader2 className="w-10 h-10 text-brand-400 animate-spin mx-auto" />
-          <h2 className="text-base font-semibold text-white">Saving shared content...</h2>
-          <p className="text-xs text-slate-400">Capturing link and detecting platform...</p>
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white">Saving shared content...</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Capturing link and detecting platform...</p>
         </>
       )}
 
       {status === 'saved' && (
         <>
           <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
-          <h2 className="text-base font-semibold text-white">Saved to LearnVault!</h2>
-          <p className="text-xs text-slate-400">Redirecting to your Learning Library...</p>
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white">Saved to LearnVault!</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Redirecting to your Learning Library...</p>
         </>
       )}
 
       {status === 'idle' && (
         <>
           <BookmarkPlus className="w-10 h-10 text-brand-400 mx-auto" />
-          <h2 className="text-base font-semibold text-white">No share parameters detected</h2>
-          <p className="text-xs text-slate-400">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white">No share parameters detected</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Use the share sheet from Instagram, YouTube, or your mobile browser to send links here.
           </p>
           <button
@@ -92,7 +92,7 @@ function CaptureContent() {
 
 export default function MobileCapturePage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-xs text-slate-400">Loading capture module...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-xs text-slate-500 dark:text-slate-400">Loading capture module...</div>}>
       <CaptureContent />
     </Suspense>
   );

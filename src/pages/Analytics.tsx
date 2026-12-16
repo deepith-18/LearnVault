@@ -79,30 +79,30 @@ export default function AnalyticsPage() {
     <div className="max-w-7xl mx-auto space-y-6 animate-fade-in pb-12">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
           <BarChart3 className="w-6 h-6 text-brand-400" />
           <span>Progress & Learning Analytics</span>
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
           Detailed metrics derived from your actual database records and focus sessions
         </p>
       </div>
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-slate-900/80 dark:bg-charcoal-900/80 border border-slate-800">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+        <div className="p-5 rounded-2xl bg-white dark:bg-charcoal-900/80 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="text-xs font-medium">Recorded Study Time</span>
             <Clock className="w-4 h-4 text-brand-400" />
           </div>
-          <div className="text-2xl font-bold text-white">
+          <div className="text-2xl font-bold text-slate-900 dark:text-white">
             {formatMinutes(stats.totalLearningTimeMinutes)}
           </div>
           <p className="text-[11px] text-slate-500 mt-1">From active learning sessions</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/80 dark:bg-charcoal-900/80 border border-slate-800">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+        <div className="p-5 rounded-2xl bg-white dark:bg-charcoal-900/80 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="text-xs font-medium">Completion Ratio</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
@@ -117,8 +117,8 @@ export default function AnalyticsPage() {
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/80 dark:bg-charcoal-900/80 border border-slate-800">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+        <div className="p-5 rounded-2xl bg-white dark:bg-charcoal-900/80 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="text-xs font-medium">Current Streak</span>
             <Flame className="w-4 h-4 text-amber-500 fill-amber-500" />
           </div>
@@ -126,8 +126,8 @@ export default function AnalyticsPage() {
           <p className="text-[11px] text-slate-500 mt-1">Consistent deliberate study</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/80 dark:bg-charcoal-900/80 border border-slate-800">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+        <div className="p-5 rounded-2xl bg-white dark:bg-charcoal-900/80 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="text-xs font-medium">Active Resources</span>
             <Bookmark className="w-4 h-4 text-violet-400" />
           </div>
@@ -141,11 +141,11 @@ export default function AnalyticsPage() {
       </div>
 
       {/* 7-Day Activity Chart */}
-      <div className="p-6 rounded-2xl bg-slate-900/80 dark:bg-charcoal-900/80 border border-slate-800 space-y-4">
+      <div className="p-6 rounded-2xl bg-white dark:bg-charcoal-900/80 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-800 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-semibold text-white">Weekly Focus Time (Minutes)</h3>
-            <p className="text-xs text-slate-400">Recorded actual learning duration per day</p>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Weekly Focus Time (Minutes)</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Recorded actual learning duration per day</p>
           </div>
           <span className="text-xs text-brand-300 font-medium">
             Goal: {stats.dailyGoalMinutes}m / day
@@ -161,10 +161,10 @@ export default function AnalyticsPage() {
 
               return (
                 <div key={d.date} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
                     {d.minutes > 0 ? `${d.minutes}m` : '-'}
                   </span>
-                  <div className="w-full max-w-[48px] h-32 bg-slate-800/60 rounded-xl relative overflow-hidden flex items-end">
+                  <div className="w-full max-w-[48px] h-32 bg-slate-100 dark:bg-slate-800/60 rounded-xl relative overflow-hidden flex items-end">
                     <div
                       className={`w-full rounded-xl transition-all duration-500 ${
                         isGoalMet
@@ -174,7 +174,7 @@ export default function AnalyticsPage() {
                       style={{ height: `${Math.max(4, heightPercent)}%` }}
                     />
                   </div>
-                  <span className="text-xs text-slate-400 font-medium">{d.day}</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">{d.day}</span>
                 </div>
               );
             })}
@@ -185,22 +185,22 @@ export default function AnalyticsPage() {
       {/* Platform & Category Distribution Grids */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Platform Distribution */}
-        <div className="p-6 rounded-2xl bg-slate-900/80 dark:bg-charcoal-900/80 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-white dark:bg-charcoal-900/80 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-800 space-y-4">
           <div className="flex items-center gap-2">
             <PieChart className="w-4 h-4 text-brand-400" />
-            <h3 className="text-sm font-semibold text-white">Platform Content Distribution</h3>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Platform Content Distribution</h3>
           </div>
 
           <div className="space-y-3 pt-2">
             {platformData.map((p) => (
               <div key={p.platform} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-white font-medium">{p.label}</span>
-                  <span className="text-slate-400">
+                  <span className="text-slate-900 dark:text-white font-medium">{p.label}</span>
+                  <span className="text-slate-500 dark:text-slate-400">
                     {p.count} items ({p.percentage}%)
                   </span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-300"
                     style={{
@@ -215,22 +215,22 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Category Distribution */}
-        <div className="p-6 rounded-2xl bg-slate-900/80 dark:bg-charcoal-900/80 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-2xl bg-white dark:bg-charcoal-900/80 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-800 space-y-4">
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-violet-400" />
-            <h3 className="text-sm font-semibold text-white">Top Technical Categories</h3>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Top Technical Categories</h3>
           </div>
 
           <div className="space-y-3 pt-2">
             {categoryData.slice(0, 6).map((c) => (
               <div key={c.category} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-white font-medium">{c.category}</span>
-                  <span className="text-slate-400">
+                  <span className="text-slate-900 dark:text-white font-medium">{c.category}</span>
+                  <span className="text-slate-500 dark:text-slate-400">
                     {c.count} items ({c.percentage}%)
                   </span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-violet-500 to-brand-500 transition-all duration-300"
                     style={{ width: `${c.percentage}%` }}
