@@ -85,10 +85,10 @@ export default function ReviewPage() {
           </p>
         </div>
 
-        <div className="flex rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-0.5 text-xs font-medium">
+        <div className="flex rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-0.5 text-xs font-medium overflow-x-auto max-w-full">
           <button
             onClick={() => setActiveTab('due')}
-            className={`px-3 py-1.5 rounded-lg ${
+            className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${
               activeTab === 'due' ? 'bg-brand-600 text-white' : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -100,7 +100,7 @@ export default function ReviewPage() {
               setFlashcardIndex(0);
               setIsCardFlipped(false);
             }}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1 ${
+            className={`px-3 py-1.5 rounded-lg flex items-center gap-1 whitespace-nowrap ${
               activeTab === 'flashcards' ? 'bg-brand-600 text-white' : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -109,7 +109,7 @@ export default function ReviewPage() {
           </button>
           <button
             onClick={() => setActiveTab('all')}
-            className={`px-3 py-1.5 rounded-lg ${
+            className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${
               activeTab === 'all' ? 'bg-brand-600 text-white' : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -117,7 +117,7 @@ export default function ReviewPage() {
           </button>
           <button
             onClick={() => setActiveTab('schedule')}
-            className={`px-3 py-1.5 rounded-lg flex items-center gap-1 ${
+            className={`px-3 py-1.5 rounded-lg flex items-center gap-1 whitespace-nowrap ${
               activeTab === 'schedule' ? 'bg-brand-600 text-white' : 'text-slate-500 dark:text-slate-400'
             }`}
           >

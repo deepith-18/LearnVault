@@ -20,6 +20,7 @@ import {
   isFirebaseConfigured,
   onAuthChange,
   signInWithGoogle,
+  handleGoogleRedirectResult,
   signInWithEmail,
   signUpWithEmail,
   signInAnon,
@@ -163,11 +164,31 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setSyncStatus('local');
       return;
     }
+
+    void handleGoogleRedirectResult();
+
     const unsub = onAuthChange(async (user) => {
       setAuthUser(user);
       if (user) {
+        localStorage.removeItem('learnvault_signed_out');
         setSyncStatus('syncing');
         try {
+          // Personalize profile with Google account details if still on seed profile
+          const currentProfile = store.getProfile();
+          if (
+            currentProfile.id === 'usr_dev_01' ||
+            (!currentProfile.avatar_url && user.photoURL)
+          ) {
+            store.saveProfile({
+              ...currentProfile,
+              id: user.uid,
+              full_name: user.displayName || currentProfile.full_name,
+              email: user.email || currentProfile.email,
+              avatar_url: user.photoURL || currentProfile.avatar_url,
+              updated_at: new Date().toISOString(),
+            });
+          }
+
           await store.hydrateFromFirestore(user.uid, () => {
             refreshData();
             setLastSyncedAt(new Date().toISOString());
@@ -498,6 +519,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signOut = async () => {
+    localStorage.setItem('learnvault_signed_out', '1');
     await signOutUser();
     store.stopFirestoreListener();
     setSyncStatus('local');

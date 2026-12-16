@@ -1,9 +1,13 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
+import { getAnalytics, isSupported as isAnalyticsSupported, Analytics } from 'firebase/analytics';
 import {
   getAuth,
   Auth,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
+  linkWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInAnonymously,
@@ -48,6 +52,7 @@ const firebaseConfig = {
   storageBucket: getEnv('FIREBASE_STORAGE_BUCKET'),
   messagingSenderId: getEnv('FIREBASE_MESSAGING_SENDER_ID'),
   appId: getEnv('FIREBASE_APP_ID'),
+  measurementId: getEnv('FIREBASE_MEASUREMENT_ID'),
 };
 
 export const isFirebaseConfigured = Boolean(
@@ -80,10 +85,56 @@ function createFirestoreInstance(firebaseApp: FirebaseApp | null): Firestore | n
 
 export const db: Firestore | null = createFirestoreInstance(app);
 
+export let analytics: Analytics | null = null;
+if (app && typeof window !== 'undefined') {
+  void isAnalyticsSupported()
+    .then((supported) => {
+      if (supported && app) {
+        analytics = getAnalytics(app);
+      }
+    })
+    .catch(() => {
+      // Ignore analytics init failures (e.g. adblockers or unsupported browsers)
+    });
+}
+
 export async function signInWithGoogle() {
   if (!auth) throw new Error('Firebase Auth is not configured.');
   const provider = new GoogleAuthProvider();
-  return signInWithPopup(auth, provider);
+  provider.setCustomParameters({ prompt: 'select_account' });
+
+  try {
+    // If currently anonymous, try linking first to preserve cloud data; fall back to normal sign-in if already in use
+    if (auth.currentUser?.isAnonymous) {
+      try {
+        return await linkWithPopup(auth.currentUser, provider);
+      } catch (linkErr: unknown) {
+        const code = (linkErr as { code?: string })?.code;
+        if (code !== 'auth/credential-already-in-use' && code !== 'auth/email-already-in-use') {
+          throw linkErr;
+        }
+      }
+    }
+    return await signInWithPopup(auth, provider);
+  } catch (err: unknown) {
+    const code = (err as { code?: string })?.code;
+    // Mobile / strict browsers may block popups; fall back to redirect
+    if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+      await signInWithRedirect(auth, provider);
+      return null;
+    }
+    throw err;
+  }
+}
+
+export async function handleGoogleRedirectResult() {
+  if (!auth) return null;
+  try {
+    return await getRedirectResult(auth);
+  } catch (err) {
+    console.warn('Google redirect sign-in check:', err);
+    return null;
+  }
 }
 
 export async function signInWithEmail(email: string, password: string) {

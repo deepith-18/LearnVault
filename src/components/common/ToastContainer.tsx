@@ -11,7 +11,7 @@ export function ToastContainer() {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    <div className="fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-50 flex flex-col gap-2 md:max-w-sm md:w-full pointer-events-none">
       {toasts.map((toast) => {
         let Icon = CheckCircle2;
         let colorClass = 'border-emerald-200 dark:border-emerald-500/30 bg-white/95 dark:bg-slate-900/95 text-emerald-600 dark:text-emerald-400';

@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { AppProvider } from '@/context/AppContext';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Header } from '@/components/layout/Header';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { ToastContainer } from '@/components/common/ToastContainer';
 import { CommandPalette } from '@/components/common/CommandPalette';
 import { QuickSaveModal } from '@/components/capture/QuickSaveModal';
@@ -28,7 +29,7 @@ export default function App() {
     <ThemeProvider>
       <AppProvider>
         <BrowserRouter>
-          <div className="flex h-screen w-screen overflow-hidden bg-background text-foreground select-none">
+          <div className="flex h-[100dvh] w-screen overflow-hidden bg-background text-foreground select-none">
             {/* Desktop Sidebar */}
             <div className="hidden md:block h-full flex-shrink-0">
               <Sidebar />
@@ -50,7 +51,7 @@ export default function App() {
             {/* Main Content Area */}
             <div className="flex-1 flex flex-col h-full overflow-hidden">
               <Header onMenuClick={() => setIsMobileMenuOpen(true)} />
-              <main className="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50/80 dark:bg-charcoal-950/40">
+              <main className="flex-1 overflow-y-auto p-3.5 sm:p-5 md:p-8 pb-24 md:pb-8 bg-slate-50/80 dark:bg-charcoal-950/40">
                 <Routes>
                   <Route path="/" element={<DashboardPage />} />
                   <Route path="/library" element={<LibraryPage />} />
@@ -66,6 +67,9 @@ export default function App() {
                 </Routes>
               </main>
             </div>
+
+            {/* Mobile Bottom Navigation */}
+            <MobileBottomNav />
 
             {/* Global Modals & Notifications */}
             <CommandPalette />

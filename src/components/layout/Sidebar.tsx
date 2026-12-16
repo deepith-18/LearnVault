@@ -23,7 +23,7 @@ import { cn, formatSeconds } from '@/lib/utils';
 export function Sidebar({ onClose }: { onClose?: () => void }) {
   const location = useLocation();
   const pathname = location.pathname;
-  const { stats, profile, setIsQuickSaveOpen, activeTimer } = useApp();
+  const { stats, profile, setIsQuickSaveOpen, activeTimer, authUser } = useApp();
 
   const navItems = [
     { label: 'Dashboard', href: '/', icon: LayoutDashboard },
@@ -188,14 +188,24 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
       <div className="p-3 border-t border-slate-200 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-950/40">
         <div className="flex items-center justify-between px-2 py-1.5 rounded-lg bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/40 shadow-sm dark:shadow-none">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-500 to-violet-500 flex items-center justify-center text-xs font-bold text-white shadow">
-              {profile.full_name?.charAt(0) || 'U'}
-            </div>
+            {authUser?.photoURL ? (
+              <img
+                src={authUser.photoURL}
+                alt={profile.full_name || 'User'}
+                className="w-8 h-8 rounded-full object-cover shadow"
+              />
+            ) : (
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-500 to-violet-500 flex items-center justify-center text-xs font-bold text-white shadow">
+                {profile.full_name?.charAt(0) || 'U'}
+              </div>
+            )}
             <div className="text-left">
               <p className="text-xs font-medium text-slate-900 dark:text-white truncate max-w-[90px]">
-                {profile.full_name || 'My Vault'}
+                {authUser?.displayName || profile.full_name || 'My Vault'}
               </p>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400">Target: {profile.daily_target_minutes}m</p>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                {authUser && !authUser.isAnonymous ? 'Google Synced' : `Target: ${profile.daily_target_minutes}m`}
+              </p>
             </div>
           </div>
 

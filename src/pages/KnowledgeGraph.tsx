@@ -175,7 +175,7 @@ export default function KnowledgeGraphPage() {
 
         {/* Filter & Zoom Controls */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-0.5 text-xs font-medium shadow-sm dark:shadow-none">
+          <div className="flex rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-0.5 text-xs font-medium shadow-sm dark:shadow-none overflow-x-auto max-w-full">
             {(
               [
                 { id: 'all', label: 'All' },
@@ -188,7 +188,7 @@ export default function KnowledgeGraphPage() {
               <button
                 key={tab.id}
                 onClick={() => setFilterKind(tab.id)}
-                className={`px-2.5 py-1.5 rounded-lg transition-colors ${
+                className={`px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                   filterKind === tab.id
                     ? 'bg-brand-600 text-white'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -233,10 +233,10 @@ export default function KnowledgeGraphPage() {
 
       {/* Main Graph + Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-        <div className="lg:col-span-3 rounded-2xl bg-white dark:bg-charcoal-900/80 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none overflow-hidden relative min-h-[540px] flex items-center justify-center">
+        <div className="lg:col-span-3 rounded-2xl bg-white dark:bg-charcoal-900/80 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none overflow-hidden relative min-h-[340px] md:min-h-[540px] flex items-center justify-center">
           <svg
             viewBox="0 0 920 640"
-            className="w-full h-[540px] select-none"
+            className="w-full h-[340px] md:h-[540px] select-none"
           >
             <g transform={`translate(460, 320) scale(${zoom}) translate(-460, -320)`}>
               {/* Concentric subtle guide rings */}

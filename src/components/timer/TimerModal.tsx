@@ -84,7 +84,7 @@ export function TimerModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white dark:bg-charcoal-900 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-700/80 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col">
+      <div className="bg-white dark:bg-charcoal-900 shadow-sm dark:shadow-none border border-slate-200 dark:border-slate-700/80 rounded-2xl w-full max-w-lg max-h-[92dvh] shadow-2xl overflow-y-auto flex flex-col">
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
