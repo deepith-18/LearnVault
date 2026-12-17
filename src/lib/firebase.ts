@@ -28,7 +28,7 @@ function getEnv(key: string): string {
     const metaEnv = (import.meta as unknown as { env?: Record<string, string> })?.env;
     if (metaEnv) {
       const v = metaEnv[`VITE_${key}`] || metaEnv[`NEXT_PUBLIC_${key}`];
-      if (v) return v;
+      if (v) return v.trim();
     }
   } catch {
     // ignore
@@ -37,7 +37,7 @@ function getEnv(key: string): string {
     const g = typeof globalThis !== 'undefined' ? (globalThis as unknown as { process?: { env?: Record<string, string> } }) : {};
     if (g.process?.env) {
       const v = g.process.env[`VITE_${key}`] || g.process.env[`NEXT_PUBLIC_${key}`];
-      if (v) return v;
+      if (v) return v.trim();
     }
   } catch {
     // ignore
